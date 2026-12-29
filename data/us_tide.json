@@ -1,0 +1,161 @@
+{
+  "trade_date": "2026-12-28",
+  "updated_hkt": "12/29 12:45",
+  "market": {
+    "spy_pct": -0.22,
+    "qqq_pct": -0.32,
+    "vix": 15.43,
+    "fg_score": 52,
+    "fg_label": "中性",
+    "sectors_up": 6,
+    "sectors_total": 15
+  },
+  "top_inflow": [
+    {
+      "price": 451.88,
+      "pct_1d": 0.72,
+      "pct_5d": -3.73,
+      "rvol": 0.7,
+      "dollar_vol_m": 2933.4,
+      "flow_score": 0.5,
+      "streak": 1,
+      "symbol": "SMH",
+      "name": "半導體"
+    },
+    {
+      "price": 62.3,
+      "pct_1d": 0.35,
+      "pct_5d": 4.44,
+      "rvol": 0.59,
+      "dollar_vol_m": 1082.3,
+      "flow_score": 0.21,
+      "streak": 8,
+      "symbol": "XLE",
+      "name": "能源"
+    },
+    {
+      "price": 89.29,
+      "pct_1d": 0.31,
+      "pct_5d": 1.18,
+      "rvol": 0.54,
+      "dollar_vol_m": 741.6,
+      "flow_score": 0.17,
+      "streak": 4,
+      "symbol": "XLP",
+      "name": "必需消費"
+    }
+  ],
+  "top_outflow": [
+    {
+      "price": 155.3,
+      "pct_1d": -1.17,
+      "pct_5d": -1.98,
+      "rvol": 0.87,
+      "dollar_vol_m": 964.1,
+      "flow_score": -1.01,
+      "streak": -1,
+      "symbol": "XBI",
+      "name": "生技"
+    },
+    {
+      "price": 117.0,
+      "pct_1d": -0.87,
+      "pct_5d": 2.97,
+      "rvol": 0.76,
+      "dollar_vol_m": 547.5,
+      "flow_score": -0.66,
+      "streak": -1,
+      "symbol": "XLC",
+      "name": "通訊"
+    },
+    {
+      "price": 104.21,
+      "pct_1d": -0.63,
+      "pct_5d": -0.21,
+      "rvol": 0.57,
+      "dollar_vol_m": 478.3,
+      "flow_score": -0.36,
+      "streak": -1,
+      "symbol": "IGV",
+      "name": "軟件"
+    }
+  ],
+  "unusual_buy": [
+    {
+      "price": 161.4,
+      "pct_1d": 0.77,
+      "pct_5d": 4.59,
+      "rvol": 0.73,
+      "dollar_vol_m": 1657.8,
+      "flow_score": 0.57,
+      "streak": 8,
+      "symbol": "XOM"
+    },
+    {
+      "price": 355.21,
+      "pct_1d": 1.39,
+      "pct_5d": 2.28,
+      "rvol": 0.66,
+      "dollar_vol_m": 1395.9,
+      "flow_score": 0.92,
+      "streak": 3,
+      "symbol": "UNH"
+    },
+    {
+      "price": 484.13,
+      "pct_1d": 0.63,
+      "pct_5d": -5.6,
+      "rvol": 0.59,
+      "dollar_vol_m": 7117.1,
+      "flow_score": 0.37,
+      "streak": 1,
+      "symbol": "AMD"
+    }
+  ],
+  "unusual_sell": [
+    {
+      "price": 206.82,
+      "pct_1d": -0.64,
+      "pct_5d": 1.25,
+      "rvol": 0.68,
+      "dollar_vol_m": 2690.5,
+      "flow_score": -0.44,
+      "streak": -1,
+      "symbol": "PLTR"
+    },
+    {
+      "price": 63.6,
+      "pct_1d": -3.49,
+      "pct_5d": 7.52,
+      "rvol": 0.68,
+      "dollar_vol_m": 1660.2,
+      "flow_score": -2.37,
+      "streak": -1,
+      "symbol": "MSTR"
+    },
+    {
+      "price": 156.03,
+      "pct_1d": -0.41,
+      "pct_5d": -1.03,
+      "rvol": 0.68,
+      "dollar_vol_m": 1077.6,
+      "flow_score": -0.28,
+      "streak": -1,
+      "symbol": "CRM"
+    }
+  ],
+  "ai_summary": [
+    {
+      "tag": "資金領漲",
+      "text": "半導體(SMH) 升 0.72%，量比 0.7x"
+    },
+    {
+      "tag": "資金流出",
+      "text": "生技(XBI) 跌 -1.17%，拖累板塊"
+    },
+    {
+      "tag": "異常爆量",
+      "text": "重點留意 XOM(0.73x 量) 資金異動"
+    }
+  ]
+}
