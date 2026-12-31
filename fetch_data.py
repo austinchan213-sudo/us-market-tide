@@ -82,18 +82,19 @@ def analyze_ticker(df_t):
         "pct_5d": round(pct_5d, 2),
         "rvol": round(rvol, 2),
         "dollar_vol_m": round(dollar_vol_m, 1),
-        "flow_score": round(pct_1d * rvol, 2), # 量價綜合資金動能分
+        "flow_score": round(pct_1d * rvol, 2),
         "streak": streak
     }
 
 def generate_ai_summary(payload):
-    api_key = os.environ.get("GEMINI_API_KEY", "")
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     fallback = [
         {"tag": "資金領漲", "text": f"{payload['top_inflow'][0]['name']}({payload['top_inflow'][0]['symbol']}) 升 {payload['top_inflow'][0]['pct_1d']}%，量比 {payload['top_inflow'][0]['rvol']}x"},
-        {"tag": "資金流出", "text": f"{payload['top_outflow'][0]['name']}({payload['top_outflow'][0]['symbol']}) 跌 {payload['top_outflow'][0]['pct_1d']}%，拖累板塊"},
+        {"tag": "資金流出", "text": f"{payload['top_outflow'][0]['name']}({payload['top_outflow'][0]['symbol']}) 跌 {abs(payload['top_outflow'][0]['pct_1d'])}%，拖累板塊"},
         {"tag": "異常爆量", "text": f"重點留意 {payload['unusual_buy'][0]['symbol']}({payload['unusual_buy'][0]['rvol']}x 量) 資金異動"}
     ]
     if not api_key:
+        print("ERROR: GEMINI_API_KEY is empty! Please check GitHub Secrets.")
         return fallback
 
     prompt = f"""
@@ -103,20 +104,30 @@ def generate_ai_summary(payload):
     必須輸出純 JSON Array 格式，包含 3 個物件，每個物件有 "tag"（剛好4個字，例如：連買連賣、異常爆量、資金轉向、大盤情緒）同 "text"（具體數字＋板塊或個股代號）。
     """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    endpoints = [
+        ("AI Studio", f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"),
+        ("Express Mode", f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}")
+    ]
     body = {
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}
     }
-    try:
-        resp = requests.post(url, json=body, timeout=20)
-        if resp.status_code == 200:
-            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            parsed = json.loads(raw_text)
-            if isinstance(parsed, list) and len(parsed) >= 3:
-                return parsed[:3]
-    except Exception as e:
-        print(f"Gemini API fallback triggered: {e}")
+
+    for mode_name, url in endpoints:
+        try:
+            resp = requests.post(url, json=body, timeout=20)
+            print(f"[{mode_name}] HTTP {resp.status_code}")
+            if resp.status_code == 200:
+                raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+                parsed = json.loads(raw_text)
+                if isinstance(parsed, list) and len(parsed) >= 3:
+                    print(f"SUCCESS: AI summary generated via {mode_name}")
+                    return parsed[:3]
+            else:
+                print(f"[{mode_name}] Error: {resp.text[:250]}")
+        except Exception as e:
+            print(f"[{mode_name}] Exception: {e}")
 
     return fallback
 
