@@ -104,36 +104,39 @@ def generate_ai_summary(payload):
     必須輸出純 JSON Array 格式，包含 3 個物件，每個物件有 "tag"（剛好4個字，例如：連買連賣、異常爆量、資金轉向、大盤情緒）同 "text"（具體數字＋板塊或個股代號）。
     """
 
-    endpoints = [
-        ("AI Studio", f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"),
-        ("Express Mode", f"https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key={api_key}")
-    ]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}
     }
 
-    for mode_name, url in endpoints:
-        try:
-            resp = requests.post(url, json=body, timeout=20)
-            print(f"[{mode_name}] HTTP {resp.status_code}")
-            if resp.status_code == 200:
-                raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                raw_text = raw_text.replace("```json", "").replace("```", "").strip()
-                parsed = json.loads(raw_text)
-                if isinstance(parsed, list) and len(parsed) >= 3:
-                    print(f"SUCCESS: AI summary generated via {mode_name}")
-                    return parsed[:3]
-            else:
-                print(f"[{mode_name}] Error: {resp.text[:250]}")
-        except Exception as e:
-            print(f"[{mode_name}] Exception: {e}")
+    try:
+        resp = requests.post(url, json=body, timeout=20)
+        print(f"[AI Studio] HTTP {resp.status_code}")
+        if resp.status_code == 200:
+            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+            raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+            parsed = json.loads(raw_text)
+            if isinstance(parsed, list) and len(parsed) >= 3:
+                print("SUCCESS: AI summary generated via gemini-3.5-flash-lite")
+                return parsed[:3]
+        else:
+            print(f"[AI Studio] Error: {resp.text[:300]}")
+    except Exception as e:
+        print(f"[AI Studio] Exception: {e}")
 
     return fallback
 
 def main():
     all_tickers = ["SPY", "QQQ", "^VIX"] + list(SECTOR_ETFS.keys()) + WATCHLIST
-    data = yf.download(all_tickers, period="2mo", group_by="ticker", auto_adjust=True, progress=False)
+    data = yf.download(
+        all_tickers,
+        period="2mo",
+        group_by="ticker",
+        auto_adjust=True,
+        progress=False,
+        threads=False
+    )
 
     # 大盤指標
     spy = analyze_ticker(data["SPY"])
