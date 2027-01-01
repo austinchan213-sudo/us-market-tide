@@ -1,11 +1,11 @@
 {
   "trade_date": "2026-12-30",
-  "updated_hkt": "12/31 17:16",
+  "updated_hkt": "01/01 09:59",
   "market": {
     "spy_pct": -0.9,
     "qqq_pct": -0.75,
-    "vix": 17.75,
-    "fg_score": 44,
+    "vix": 17.69,
+    "fg_score": 41,
     "fg_label": "恐慌",
     "sectors_up": 1,
     "sectors_total": 15
@@ -73,7 +73,7 @@
       "pct_1d": -1.55,
       "pct_5d": -1.18,
       "rvol": 0.85,
-      "dollar_vol_m": 4985.2,
+      "dollar_vol_m": 4995.9,
       "flow_score": -1.31,
       "streak": -3,
       "symbol": "IWM",
@@ -86,30 +86,30 @@
       "pct_1d": 2.11,
       "pct_5d": 3.48,
       "rvol": 1.2,
-      "dollar_vol_m": 4599.4,
-      "flow_score": 2.52,
+      "dollar_vol_m": 4610.7,
+      "flow_score": 2.53,
       "streak": 2,
       "symbol": "PLTR"
+    },
+    {
+      "price": 272.1,
+      "pct_1d": 3.41,
+      "pct_5d": 7.35,
+      "rvol": 1.04,
+      "dollar_vol_m": 2955.7,
+      "flow_score": 3.54,
+      "streak": 2,
+      "symbol": "CRWD"
     },
     {
       "price": 522.92,
       "pct_1d": 3.0,
       "pct_5d": 6.09,
       "rvol": 1.04,
-      "dollar_vol_m": 4233.6,
-      "flow_score": 3.11,
+      "dollar_vol_m": 4245.5,
+      "flow_score": 3.12,
       "streak": 2,
       "symbol": "PANW"
-    },
-    {
-      "price": 272.1,
-      "pct_1d": 3.41,
-      "pct_5d": 7.35,
-      "rvol": 1.03,
-      "dollar_vol_m": 2942.8,
-      "flow_score": 3.53,
-      "streak": 2,
-      "symbol": "CRWD"
     }
   ],
   "unusual_sell": [
@@ -147,15 +147,15 @@
   "ai_summary": [
     {
       "tag": "大盤情緒",
-      "text": "標普跌0.9%納指跌0.75%，恐慌指數17.75，15個板塊僅1個升。"
+      "text": "SPY跌0.9%QQQ跌0.75%，市況恐慌VIX 17.69"
     },
     {
       "tag": "資金轉向",
-      "text": "軟件股IGV逆市錄資金流入升0.89%，小盤股IWM捱沽跌1.55%。"
+      "text": "15板塊僅1升，軟件IGV逆市吸資0.89%"
     },
     {
-      "tag": "異常爆量",
-      "text": "網絡安全股CRWD逆市急升3.41%，META捱沽重挫2.34%。"
+      "tag": "異動買盤",
+      "text": "CRWD爆升3.41%，PLTR與PANW錄強勁資金"
     }
   ]
 }
