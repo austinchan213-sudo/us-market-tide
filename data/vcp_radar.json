@@ -1,0 +1,111 @@
+{
+  "trade_date": "2026-12-31",
+  "updated_hkt": "01/02 22:38",
+  "scanned_count": 178,
+  "top_picks": [
+    {
+      "symbol": "HUM",
+      "price": 439.6,
+      "pivot": 447.89,
+      "score": 98,
+      "atr_pct": 3.3,
+      "atr_ratio": 0.68,
+      "vol_ratio": 0.38,
+      "sqz_days": 7,
+      "rs_20d": 3.7,
+      "dist_high_pct": -4.8,
+      "tags": [
+        "SQZ7d",
+        "NR7",
+        "VDU"
+      ],
+      "ai_note": "醫療股｜連擠壓7日量縮，留意破$447.89"
+    },
+    {
+      "symbol": "LIND",
+      "price": 40.43,
+      "pivot": 40.66,
+      "score": 96,
+      "atr_pct": 1.3,
+      "atr_ratio": 0.15,
+      "vol_ratio": 0.46,
+      "sqz_days": 4,
+      "rs_20d": 1.9,
+      "dist_high_pct": -0.8,
+      "tags": [
+        "SQZ4d",
+        "IB",
+        "VDU"
+      ],
+      "ai_note": "非必需消費｜連擠壓4日量縮，留意破$40.66"
+    },
+    {
+      "symbol": "LH",
+      "price": 381.2,
+      "pivot": 386.57,
+      "score": 92,
+      "atr_pct": 1.6,
+      "atr_ratio": 0.69,
+      "vol_ratio": 0.53,
+      "sqz_days": 8,
+      "rs_20d": 1.8,
+      "dist_high_pct": -2.0,
+      "tags": [
+        "SQZ8d",
+        "VDU"
+      ],
+      "ai_note": "醫療股｜連擠壓8日量縮，留意破$386.57"
+    },
+    {
+      "symbol": "RYTM",
+      "price": 128.0,
+      "pivot": 129.0,
+      "score": 90,
+      "atr_pct": 1.7,
+      "atr_ratio": 0.22,
+      "vol_ratio": 0.54,
+      "sqz_days": 0,
+      "rs_20d": 8.5,
+      "dist_high_pct": -0.8,
+      "tags": [
+        "NR7★",
+        "VDU"
+      ],
+      "ai_note": "醫療股｜縮量0.54x整固，貼近破位"
+    },
+    {
+      "symbol": "CRTO",
+      "price": 26.55,
+      "pivot": 26.73,
+      "score": 90,
+      "atr_pct": 2.9,
+      "atr_ratio": 0.36,
+      "vol_ratio": 0.53,
+      "sqz_days": 0,
+      "rs_20d": 31.3,
+      "dist_high_pct": -0.7,
+      "tags": [
+        "NR7★",
+        "VDU"
+      ],
+      "ai_note": "通訊媒體｜縮量0.53x整固，貼近破位"
+    },
+    {
+      "symbol": "AMZN",
+      "price": 270.02,
+      "pivot": 275.6,
+      "score": 90,
+      "atr_pct": 2.4,
+      "atr_ratio": 0.66,
+      "vol_ratio": 0.47,
+      "sqz_days": 0,
+      "rs_20d": 4.6,
+      "dist_high_pct": -2.0,
+      "tags": [
+        "NR7★",
+        "VDU"
+      ],
+      "ai_note": "非必需消費｜縮量0.47x整固，貼近破位"
+    }
+  ]
+}
