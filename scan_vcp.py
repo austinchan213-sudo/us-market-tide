@@ -22,6 +22,13 @@ MIN_AVG_VOL    = 500_000         # 最低 30 日均量：50 萬股
 MIN_PRICE      = 5.0             # 最低股價：$5
 CANDIDATE_CAP  = 200             # 送入精準打分嘅候選股上限
 
+# AI 模型順序：主模型塞車（503/429）會自動重試並切換備用模型
+AI_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash"
+]
+
 SECTOR_ZH = {
     "Technology": "科技股",
     "Healthcare": "醫療股",
@@ -280,7 +287,7 @@ def score_stock(df, spy_ret20, spy_ret60):
 
 
 def enrich_top_picks_with_ai(top_picks):
-    """只為最終 Top 6 補抓公司行業背景，並由 Gemini 寫出單行香港廣東話題材與看點"""
+    """只為最終 Top 6 補抓公司行業背景，並由 Gemini（連自動重試及備用模型）寫出單行香港廣東話點評"""
     if not top_picks:
         return top_picks
 
@@ -296,7 +303,7 @@ def enrich_top_picks_with_ai(top_picks):
         except Exception as e:
             print(f"[Info] Skip metadata for {sym}: {e}")
 
-        # 預先準備後備短評（防止無 Key 或斷線時空白）
+        # 後備短評（只喺所有模型重試皆失敗時先會顯示）
         sec_zh = SECTOR_ZH.get(sector, "強勢美股")
         if p["sqz_days"] >= 1:
             fb_reason = f"連擠壓{p['sqz_days']}日量縮，留意破${p['pivot']}"
@@ -338,42 +345,53 @@ def enrich_top_picks_with_ai(top_picks):
     {{"NVDA": "AI晶片龍頭｜極縮量蓄力貼近前高"}}
     """
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}
     }
 
-    try:
-        resp = requests.post(url, json=body, timeout=25)
-        print(f"[VCP AI] HTTP {resp.status_code}")
-        if resp.status_code == 200:
-            raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-            raw_text = raw_text.replace("```json", "").replace("```", "").strip()
-            parsed = json.loads(raw_text)
+    for model in AI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        for attempt in range(1, 3):
+            try:
+                resp = requests.post(url, json=body, timeout=25)
+                print(f"[VCP AI] {model} (try {attempt}) HTTP {resp.status_code}")
+                if resp.status_code == 200:
+                    raw_text = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    raw_text = raw_text.replace("```json", "").replace("```", "").strip()
+                    parsed = json.loads(raw_text)
 
-            note_map = {}
-            if isinstance(parsed, dict):
-                note_map = {str(k).upper(): str(v).strip() for k, v in parsed.items() if v}
-            elif isinstance(parsed, list):
-                for item in parsed:
-                    if isinstance(item, dict) and item.get("symbol"):
-                        val = item.get("ai_note") or item.get("note") or item.get("text")
-                        if val:
-                            note_map[str(item["symbol"]).upper()] = str(val).strip()
+                    note_map = {}
+                    if isinstance(parsed, dict):
+                        note_map = {str(k).upper(): str(v).strip() for k, v in parsed.items() if v}
+                    elif isinstance(parsed, list):
+                        for item in parsed:
+                            if isinstance(item, dict) and item.get("symbol"):
+                                val = item.get("ai_note") or item.get("note") or item.get("text")
+                                if val:
+                                    note_map[str(item["symbol"]).upper()] = str(val).strip()
 
-            matched = 0
-            for p in top_picks:
-                sym_key = p["symbol"].upper()
-                if sym_key in note_map and note_map[sym_key]:
-                    p["ai_note"] = note_map[sym_key]
-                    matched += 1
-            print(f"SUCCESS: Generated AI notes for {matched}/{len(top_picks)} VCP stocks")
-        else:
-            print(f"[VCP AI] Error: {resp.text[:300]}")
-    except Exception as e:
-        print(f"[VCP AI] Exception: {e}")
+                    matched = 0
+                    for p in top_picks:
+                        sym_key = p["symbol"].upper()
+                        if sym_key in note_map and note_map[sym_key]:
+                            p["ai_note"] = note_map[sym_key]
+                            matched += 1
 
+                    if matched > 0:
+                        print(f"SUCCESS: Generated AI notes for {matched}/{len(top_picks)} VCP stocks via {model}")
+                        return top_picks
+                elif resp.status_code in (429, 500, 502, 503, 504):
+                    print(f"[VCP AI] {model} 暫時塞車 ({resp.status_code})，等待重試...")
+                    time.sleep(4 * attempt)
+                else:
+                    print(f"[VCP AI] {model} Error: {resp.text[:200]}")
+                    break
+            except Exception as e:
+                print(f"[VCP AI] {model} Exception: {e}")
+                time.sleep(3)
+
+    print("WARN: All AI models busy/failed, keeping fallback notes.")
     return top_picks
 
 
